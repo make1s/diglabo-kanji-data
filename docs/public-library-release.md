@@ -2,7 +2,7 @@
 
 ## 現在の状態
 
-描画[`@diglabo/kanji@0.1.0`](https://www.npmjs.com/package/@diglabo/kanji)と文字データ[`@diglabo/kanji-data@0.6.6-pkg.1`](https://www.npmjs.com/package/@diglabo/kanji-data)を`next`タグで試用公開しています。新規の描画runtimeと公開型はMIT、文字データとフォントはCC BY-SA 4.0です。[対象範囲・来歴・用途別の案内](./library-licenses.md)を確認してください。[デモ](https://make1s.github.io/diglabo-kanji-data/)と[GitHub Release](https://github.com/make1s/diglabo-kanji-data/releases/tag/renderer-v0.1.0-rc.1)も公開済みです。
+描画[`@diglabo/kanji@0.2.0`](https://www.npmjs.com/package/@diglabo/kanji)と文字データ[`@diglabo/kanji-data@0.7.0-pkg.1`](https://www.npmjs.com/package/@diglabo/kanji-data)を`next`タグで試用公開しています。新規の描画runtimeと公開型はMIT、文字データとフォントはCC BY-SA 4.0です。[対象範囲・来歴・用途別の案内](./library-licenses.md)を確認してください。[デモ](https://make1s.github.io/diglabo-kanji-data/)と[GitHub Release](https://github.com/make1s/diglabo-kanji-data/releases/tag/v0.7.0)も公開済みです。
 
 2026-10-07、無料npm組織`diglabo`（Owner: `dighacks`）から本人認証を経て初回公開しました。別ディレクトリへ公開レジストリから導入し、候補tarballと同じintegrity・全2,313字の元JSONとの一致・SVG描画を確認しました。既存の字形・フォントと本番データは本公開で変更していません。trusted publishing・provenanceは未設定です。
 
@@ -12,7 +12,7 @@ npm install @diglabo/kanji@next @diglabo/kanji-data@next
 
 | 描画 | データnpm | データ版 | schemaVersion |
 |---|---|---|---|
-| 0.1.0 | 0.6.6-pkg.1 | 0.6.6 | 1 |
+| 0.2.0 | 0.7.0-pkg.1 | 0.7.0 | 1 |
 
 ## 試す
 
@@ -47,7 +47,7 @@ pnpm release:prepare
 
 `artifacts/`へ二つのnpm tarball、フォントZIP、JSON ZIP、SHA256SUMS、release-manifest.jsonを作ります。元の`dist/`は生成し直しません。manifestにはソースcommit・未コミット差分の有無と未確認事項を記録し、公開済みとは表記しません。
 
-別のプロジェクトで試す場合は、二つのtarballの絶対パスを指定して`npm install /path/to/diglabo-kanji-0.1.0.tgz /path/to/diglabo-kanji-data-0.6.6-pkg.1.tgz`を実行します。READMEのimport例がそのまま使えます。
+別のプロジェクトで試す場合は、二つのtarballの絶対パスを指定して`npm install /path/to/diglabo-kanji-0.2.0.tgz /path/to/diglabo-kanji-data-0.7.0-pkg.1.tgz`を実行します。READMEのimport例がそのまま使えます。
 
 ## 公開前に確認すること
 
@@ -65,8 +65,8 @@ pnpm release:prepare
 クリーンなソースから再生成して検証したtarballを、そのまま次で公開します。
 
 ```sh
-npm publish ./artifacts/diglabo-kanji-0.1.0.tgz --access public --tag next --registry=https://registry.npmjs.org
-npm publish ./artifacts/diglabo-kanji-data-0.6.6-pkg.1.tgz --access public --tag next --registry=https://registry.npmjs.org
+npm publish ./artifacts/diglabo-kanji-0.2.0.tgz --access public --tag next --registry=https://registry.npmjs.org
+npm publish ./artifacts/diglabo-kanji-data-0.7.0-pkg.1.tgz --access public --tag next --registry=https://registry.npmjs.org
 ```
 
 検証したtarballを`next`タグで公開し、GitHub ReleaseへZIP・manifest・SHA256SUMSを添付します。この文書やCIは公開を自動実行しません。二つのnpm公開は原子的ではないため、片方が失敗した場合は失敗した側だけを再試行し、両方の読み戻し確認後にREADMEの推奨版を更新します。
@@ -78,6 +78,15 @@ npm publish ./artifacts/diglabo-kanji-data-0.6.6-pkg.1.tgz --access public --tag
 `.github/workflows/demo.yml`はmainだけを手動公開するGitHub Pages用workflowです。PRの統合後、リポジトリのSettings → Pages → SourceでGitHub Actionsを選び、Actionsの「Publish library demo」をmainで実行します。型・テスト・梱包・ブラウザ検証が通った静的デモだけを配信します。[GitHubの公式手順](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)に従います。
 
 公開URLは[https://make1s.github.io/diglabo-kanji-data/](https://make1s.github.io/diglabo-kanji-data/)です。2026-10-07、workflow run `37549849026`で初回配信。公開URLで手本・筆順操作・同名部品の区別と色分け・SVG保存・フォント・React例・PC/スマートフォン表示を確認しました。
+
+### データ版0.7.0・描画0.2.0（2026-12-06）
+
+JIS第1・第2水準の常用外の字4,223字を加えたデータ版0.7.0と、その字を受ける描画0.2.0を公開した。描画0.1.0は常用外の字の読みの段階`beyond`を弾くため、型と検査を直した描画を0.2.0として出した。候補はmainのクリーンなcommit `a03c761` から `pnpm release:prepare` で作った（`release-manifest.json` の `sourceDirty: false`）。データのタグ`v0.7.0`は`a920fdb`のまま付け直さず、描画のタグ`renderer-v0.2.0`を`a03c761`に打った。
+
+- npm: 2026-12-06、`next` タグに描画を先に、文字データを後に公開した。データだけ先に出ると、`next` の組み合わせで常用外の字を描けない時間ができるため。integrityは `@diglabo/kanji@0.2.0` が `sha512-BMOW1JjH+plzojyOtSkQ3VTYmqje4QANptHv40F/qV1oKOMS8H0MazPph88tJ3v3tfByv8IAD4mgv7VPoRc9kQ==`、`@diglabo/kanji-data@0.7.0-pkg.1` が `sha512-VII6BJzyODzOyCFAIVPa6qQQozbZCtSEQ4kjtBUsG2j51QJaaDvGpBz3agj+XAgeVU3pu4xKehWr5qHlTn87Yw==`。npmから取り直したtarballのSHA-256は検証済みの候補と一致した。`latest` タグは描画0.1.0・データ0.6.5-pkg.1のまま。
+- GitHub Release: [v0.7.0](https://github.com/make1s/diglabo-kanji-data/releases/tag/v0.7.0)へフォントZIP・JSON ZIP・二つのtarball・release-manifest.json・SHA256SUMSを添付した。取り直して `shasum -a 256 -c SHA256SUMS` が4件ともOK。
+- 文字データnpm・JSON ZIPのうち常用漢字・かなの2,313字と、`tehon.otf`・`tehon.woff2`は0.6.6とバイト単位で同じ。フォントZIPには`tehon-ext.woff2`と`manifest-ext.json`が増え、同梱のREADME.mdに`tehon-ext.woff2`の読み方を足した。
+- 公開デモ（GitHub Pages）は配信し直していない。
 
 ### データ版0.6.6（2026-10-10）
 
