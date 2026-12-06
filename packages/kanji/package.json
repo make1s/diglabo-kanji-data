@@ -1,6 +1,6 @@
 {
   "name": "@diglabo/kanji",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "教材向けの手本・筆順段階・部品色分けを生成するSVGライブラリ",
   "type": "module",
   "license": "MIT",
