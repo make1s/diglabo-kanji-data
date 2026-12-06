@@ -6,7 +6,7 @@
 
 ![配布中の手本フォントDiglaboTehonによる「永・休・林・道」の字形](./docs/images/hero.png)
 
-**[フォントをダウンロード](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.6.6/diglabo-kanji-fonts-0.6.6.zip)** · **[ブラウザで試す](https://make1s.github.io/diglabo-kanji-data/)** · [配布物と変更履歴](https://github.com/make1s/diglabo-kanji-data/releases/tag/renderer-v0.1.0-rc.1)
+**[フォントをダウンロード](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.7.0/diglabo-kanji-fonts-0.7.0.zip)** · **[ブラウザで試す](https://make1s.github.io/diglabo-kanji-data/)** · [配布物と変更履歴](https://github.com/make1s/diglabo-kanji-data/releases/tag/v0.7.0)
 
 ## 何を使いますか？
 
@@ -18,7 +18,7 @@
 
 ### まずはZIPをダウンロード
 
-**[DiglaboTehon 一式をダウンロード（ZIP / データ版0.6.6）](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.6.6/diglabo-kanji-fonts-0.6.6.zip)**
+**[DiglaboTehon 一式をダウンロード（ZIP / データ版0.7.0）](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.7.0/diglabo-kanji-fonts-0.7.0.zip)**
 
 PC用のOTF、Web用のWOFF2、使い方、ライセンスと出典情報をまとめています。ZIPを解凍して使えます。
 
@@ -70,7 +70,7 @@ const { svg, attribution } = renderCharacter(kyu, { size: 160 });
 | Reactに組み込む | [Reactデモ](https://make1s.github.io/diglabo-kanji-data/react.html) · [ソース](./examples/react/main.tsx) |
 | Node.jsで教材を作る | [HTML教材を書き出す例](./examples/node/lesson.mjs) |
 
-現在は0.xの試用版です。描画 **0.1.0** / 文字データnpm **0.6.6-pkg.1** / データ版 **0.6.6** / schemaVersion **1**。版を固定する場合は`next`をそれぞれのバージョンに置き換えます。画の途中までのアニメーションや手書き採点は含みません。
+現在は0.xの試用版です。描画 **0.2.0** / 文字データnpm **0.7.0-pkg.1** / データ版 **0.7.0** / schemaVersion **1**。版を固定する場合は`next`をそれぞれのバージョンに置き換えます。画の途中までのアニメーションや手書き採点は含みません。
 
 ## 文字データを使いたい
 
@@ -79,7 +79,7 @@ const { svg, attribution } = renderCharacter(kyu, { size: 160 });
 | 入手先 | 内容 |
 |---|---|
 | [npm（JavaScript / TypeScript）](https://www.npmjs.com/package/@diglabo/kanji-data) | 型付きの文字別モジュール・索引・manifest |
-| [JSON一式（ZIP）](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.6.6/diglabo-kanji-data-0.6.6.zip) | 1字1ファイルのJSON・索引・ライセンス |
+| [JSON一式（ZIP）](https://github.com/make1s/diglabo-kanji-data/releases/download/v0.7.0/diglabo-kanji-data-0.7.0.zip) | 1字1ファイルのJSON・索引・ライセンス |
 
 ```ts
 import kyu from "@diglabo/kanji-data/chars/04f11";
